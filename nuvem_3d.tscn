@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/nuvem_3d.gd" id="1_script"]
+[ext_resource type="Shader" path="res://shaders/nuvem_volumetrica.gdshader" id="2_shader"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_noise"]
+seed = 71925
+frequency = 0.032
+fractal_octaves = 4
+fractal_lacunarity = 2.12
+fractal_gain = 0.55
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_noise"]
+width = 64
+height = 64
+depth = 64
+normalize = true
+noise = SubResource("FastNoiseLite_noise")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cloud"]
+shader = ExtResource("2_shader")
+shader_parameter/ruido_3d = SubResource("NoiseTexture3D_noise")
+
+[node name="Nuvem3D" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="FogVolume" type="FogVolume" parent="."]
+size = Vector3(28, 17, 15)
+material = SubResource("ShaderMaterial_cloud")

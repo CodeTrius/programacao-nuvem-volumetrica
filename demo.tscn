@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/demo.gd" id="1_demo"]
+[ext_resource type="PackedScene" path="res://nuvem_3d.tscn" id="2_cloud"]
+
+[sub_resource type="Environment" id="Environment_sky"]
+background_mode = 1
+background_color = Color(0.18, 0.39, 0.67, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.84, 1, 1)
+ambient_light_energy = 0.75
+tonemap_mode = 2
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+volumetric_fog_length = 120.0
+volumetric_fog_anisotropy = 0.65
+volumetric_fog_ambient_inject = 0.62
+volumetric_fog_sky_affect = 1.0
+volumetric_fog_temporal_reprojection_enabled = true
+volumetric_fog_temporal_reprojection_amount = 0.8
+
+[node name="Demo" type="Node3D"]
+script = ExtResource("1_demo")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sky")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-42, -38, 0)
+light_color = Color(1, 0.935, 0.83, 1)
+light_energy = 1.65
+shadow_enabled = true
+light_volumetric_fog_energy = 1.5
+
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+fov = 61.0
+far = 300.0
+
+[node name="Nuvem3D" parent="." instance=ExtResource("2_cloud")]
