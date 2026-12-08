@@ -68,8 +68,9 @@ extends Node3D
 func _ready() -> void:
     # Material individual para permitir varias nuvens sem controles compartilhados.
     if not Engine.is_editor_hint():
-        var volume: FogVolume = get_node("FogVolume")
-        volume.material = volume.material.duplicate(true)
+        var volume: FogVolume = get_node_or_null("FogVolume") as FogVolume
+        if volume != null and volume.material != null:
+            volume.material = volume.material.duplicate(true)
     _atualizar()
 
 func _atualizar() -> void:
