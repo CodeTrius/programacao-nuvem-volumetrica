@@ -35,6 +35,8 @@ func _ready() -> void:
     _atualizar_camera()
 
 func _input(event: InputEvent) -> void:
+    if not is_instance_valid(painel):
+        return
     if event is InputEventMouseButton:
         if painel.get_global_rect().has_point(event.position):
             return
@@ -217,7 +219,9 @@ func _carregar() -> void:
     for item in CAMPOS:
         var propriedade: String = item[1]
         if dados.has(propriedade):
-            nuvem.set(propriedade, float(dados[propriedade]))
+            var valor: Variant = dados[propriedade]
+            if (valor is float or valor is int) and is_finite(float(valor)):
+                nuvem.set(propriedade, clampf(float(valor), float(item[2]), float(item[3])))
 
 func _recarregar() -> void:
     _carregar()
